@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}History | Symptom Logger{% endblock %}
+{% block content %}
+<div class="card" style="margin: 2.5rem auto; max-width: 1100px;">
+    <h2 class="text-2xl font-bold text-center" style="color: var(--color-neon-accent); margin-bottom: 1.5rem;">Symptom History</h2>
+    {% if history %}
+    <div class="mb-4">
+        <input type="text" id="historySearch" class="w-full p-2 rounded-lg border" style="background: rgba(255,255,255,0.08); border: 1px solid var(--color-neon-accent); color: var(--color-text-primary);" placeholder="Search symptoms, suggestion, or date...">
+    </div>
+    <div class="overflow-x-auto" style="width: 100%;">
+        <table class="history-table" style="width: 100%; border-collapse: collapse; margin: 0 auto;">
+            <thead style="background: #003d46;">
+                <tr>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Date/Time</th>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Date</th>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Symptoms</th>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Severity</th>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Suggestion</th>
+                    <th style="padding: 14px 10px; text-align: center; color: var(--color-neon-accent);">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in history %}
+                {% set row_bg = 'background: rgba(255,77,77,0.13);' if entry.severity == 'High' else 'background: rgba(255,204,0,0.10);' if entry.severity == 'Medium' else 'background: rgba(102,255,102,0.10);' %}
+                <tr style="{{ row_bg }} text-align: center;">
+                    <td style="padding: 12px 8px;">{{ entry.timestamp }}</td>
+                    <td style="padding: 12px 8px;">{{ entry.date if entry.date else '-' }}</td>
+                    <td style="padding: 12px 8px;">{{ entry.symptoms|join(', ') }}</td>
+                    <td style="padding: 12px 8px; font-weight: bold;">
+                        {% if entry.severity == 'High' %}<span style="color: #ff4d4d;">🔴 High</span>{% elif entry.severity == 'Medium' %}<span style="color: #ffcc00;">🟡 Medium</span>{% else %}<span style="color: #66ff66;">🟢 Low</span>{% endif %}
+                    </td>
+                    <td style="padding: 12px 8px;">
+                        {% if entry.severity == 'High' %}🩺 {% elif entry.severity == 'Medium' %}💊 {% else %}🌱 {% endif %}
+                        {{ entry.suggestion }}
+                        <div style="font-size: 0.95em; color: var(--color-text-secondary); margin-top: 2px;">{{ entry.reasoning }}</div>
+                    </td>
+                    <td style="padding: 12px 8px;">{{ entry.notes if entry.notes else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <form method="get" action="/download">
+        <button type="submit" class="mt-4 w-full btn btn-primary" style="font-weight: bold;">Download PDF Report</button>
+    </form>
+    <script>
+    // Filter/search bar for history
+    document.getElementById('historySearch').addEventListener('input', function() {
+        const val = this.value.toLowerCase();
+        const rows = document.querySelectorAll('.history-table tbody tr');
+        rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(val) ? '' : 'none';
+        });
+    });
+    </script>
+    {% else %}
+    <p class="text-center" style="color: var(--color-neon-accent);">No symptom logs yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

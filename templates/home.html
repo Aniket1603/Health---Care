@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Home | Symptom Logger{% endblock %}
+{% block content %}
+<div class="container custom-home-container">
+  <!-- Hero Section -->
+  <section class="card hero-section" style="margin-top: 2.5rem; margin-bottom: 2.5rem; text-align: center;">
+    <img src="https://img.icons8.com/color/96/000000/heart-with-pulse--v1.png" alt="Health Logo" style="width: 80px; height: 80px; margin-bottom: 1rem; box-shadow: 0 0 16px var(--color-neon-accent); border-radius: 50%; background: #fff;">
+    <h1 style="font-size: 2.5rem; color: var(--color-neon-accent); margin-bottom: 0.5rem; text-shadow: 0 0 12px var(--color-neon-shadow);">Welcome{% if user_name %}, {{ user_name }}{% endif %}!</h1>
+    <p style="color: var(--color-text-secondary); font-size: 1.2rem; margin-bottom: 1.5rem;">Log your symptoms, get instant health suggestions, and track your well-being with ease.</p>
+    <a href="/log" class="btn btn-primary" style="font-size: 1.2rem; padding: 0.8rem 2.5rem; box-shadow: 0 0 18px var(--color-neon-shadow);">Log Your Symptoms Now</a>
+  </section>
+
+  <!-- Feature Marquee Section -->
+  <section>
+    <h2 style="text-align: center; color: var(--color-neon-accent); margin-bottom: 1.5rem;">Key Features</h2>
+    <marquee behavior="scroll" direction="left" scrollamount="7" style="width: 100%; padding: 0.5rem 0;">
+      <div style="display: flex; gap: 2rem; align-items: center;">
+        <div class="feature-card card" style="min-width: 210px; max-width: 240px; margin: 0 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+          <div style="font-weight: 600; color: var(--color-neon-accent);">Log Multiple Symptoms</div>
+          <div style="color: var(--color-text-secondary); font-size: 1rem;">Record symptoms with severity.</div>
+        </div>
+        <div class="feature-card card" style="min-width: 210px; max-width: 240px; margin: 0 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧠</div>
+          <div style="font-weight: 600; color: var(--color-neon-accent);">Instant Health Suggestions</div>
+          <div style="color: var(--color-text-secondary); font-size: 1rem;">Get rule-based suggestions.</div>
+        </div>
+        <div class="feature-card card" style="min-width: 210px; max-width: 240px; margin: 0 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+          <div style="font-weight: 600; color: var(--color-neon-accent);">Motivational Health Tips</div>
+          <div style="color: var(--color-text-secondary); font-size: 1rem;">Stay inspired daily health quotes.</div>
+        </div>
+        <div class="feature-card card" style="min-width: 210px; max-width: 240px; margin: 0 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+          <div style="font-weight: 600; color: var(--color-neon-accent);">Symptom History</div>
+          <div style="color: var(--color-text-secondary); font-size: 1rem;">View, search, and download logs.</div>
+        </div>
+        <div class="feature-card card" style="min-width: 210px; max-width: 240px; margin: 0 1rem;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+          <div style="font-weight: 600; color: var(--color-neon-accent);">Modern & Responsive</div>
+          <div style="color: var(--color-text-secondary); font-size: 1rem;">Accessible, fast, mobile-friendly.</div>
+        </div>
+      </div>
+    </marquee>
+  </section>
+
+  <!-- Insight Widget Section -->
+  <section class="insight-widgets" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+    <div class="widget-card card" style="border-left: 6px solid var(--color-neon-accent);">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <span style="font-size: 1.5rem;">💡</span>
+        <span style="font-weight: 600; color: var(--color-neon-accent);">Health Tip of the Day</span>
+      </div>
+      <div id="healthTipText" style="color: var(--color-text-primary); font-size: 1.1rem;">Loading tip...</div>
+    </div>
+    <div class="widget-card card" style="border-left: 6px solid var(--color-neon-accent);">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <span style="font-size: 1.5rem;">🌟</span>
+        <span style="font-weight: 600; color: var(--color-neon-accent);">Motivational Quote</span>
+      </div>
+      <div id="motivationText" style="color: var(--color-text-primary); font-size: 1.1rem;">Loading quote...</div>
+    </div>
+  </section>
+
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<script>
+// Health tips and quotes (should match backend for consistency)
+const tips = [
+    "Drink at least 8 glasses of water a day.",
+    "Take regular breaks from screens.",
+    "Eat a balanced diet rich in fruits and vegetables.",
+    "Get at least 7-8 hours of sleep.",
+    "Wash your hands regularly."
+];
+const quotes = [
+    "Health is wealth.",
+    "Take care of your body. It's the only place you have to live.",
+    "A healthy outside starts from the inside.",
+    "The greatest wealth is health.",
+    "Your health is an investment, not an expense."
+];
+function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+document.getElementById('healthTipText').textContent = pickRandom(tips);
+document.getElementById('motivationText').textContent = pickRandom(quotes);
+</script>
+{% endblock %}

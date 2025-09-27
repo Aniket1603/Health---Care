@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}About | Symptom Logger{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 1100px; margin: 2.5rem auto;">
+    <!-- Main Heading -->
+    <h2 class="text-3xl font-extrabold text-center" style="color: var(--color-neon-accent); text-shadow: 0 0 10px var(--color-neon-shadow); margin-bottom: 2rem;">About This Project</h2>
+    <!-- Project Overview Card -->
+    <div class="card" style="margin: 0 auto 2.5rem auto; max-width: 700px;">
+        <p style="font-size: 1.18rem; color: var(--color-text-primary);">
+            This project was built for a hackathon to help users <span style="color: var(--color-neon-accent); font-weight: bold;">log their health symptoms</span>, receive <span style="color: var(--color-neon-accent); font-weight: bold;">instant rule-based suggestions</span>, and track their well-being. It demonstrates how simple rule-based reasoning can empower users to make better health decisions and seek timely care.
+        </p>
+    </div>
+    <!-- Hackathon Details Grid -->
+    <div class="detail-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <div class="detail-card card" style="text-align: center; padding: 2rem 1.2rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--color-neon-accent);">🏆</div>
+            <div style="font-weight: 600; color: var(--color-neon-accent); margin-bottom: 0.3rem;">The Challenge</div>
+            <div style="color: var(--color-text-primary);">Health Tech Sprint 2025</div>
+        </div>
+        <div class="detail-card card" style="text-align: center; padding: 2rem 1.2rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--color-neon-accent);">🧑‍💻</div>
+            <div style="font-weight: 600; color: var(--color-neon-accent); margin-bottom: 0.3rem;">The Team</div>
+            <div style="color: var(--color-text-primary);">RapidCare Innovators</div>
+        </div>
+        <div class="detail-card card" style="text-align: center; padding: 2rem 1.2rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--color-neon-accent);">🛠️</div>
+            <div style="font-weight: 600; color: var(--color-neon-accent); margin-bottom: 0.3rem;">Technology Stack</div>
+            <div style="color: var(--color-text-primary);">Flask, Jinja, HTML, CSS, Tailwind</div>
+        </div>
+    </div>
+    <!-- Call to Action -->
+    <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="/contact" class="btn btn-primary" style="font-size: 1.15rem; font-weight: bold; padding: 0.9rem 2.5rem; box-shadow: 0 0 18px var(--color-neon-shadow);">Send Feedback / Contact Us</a>
+    </div>
+</div>
+{% endblock %}

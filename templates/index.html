@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Logger & Health Guidance System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Symptom Logger & Health Guidance System</h1>
+        <p class="desc">Log your symptoms and get instant, rule-based health guidance with reasoning.</p>
+        <div class="card">
+            <form id="symptomForm">
+                <input type="text" id="symptoms" name="symptoms" placeholder="Enter your symptoms..." required>
+                <button type="submit">Log Symptoms</button>
+            </form>
+            <div id="result" class="result" style="display:none;"></div>
+        </div>
+        <h2>Symptom History</h2>
+        <ul id="history">
+            {% for entry in history %}
+            <li>
+                <strong>Symptoms:</strong> {{ entry.symptoms }}<br>
+                <strong>Suggestion:</strong> {{ entry.suggestion }}<br>
+                <em>Reasoning:</em> {{ entry.reasoning }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
